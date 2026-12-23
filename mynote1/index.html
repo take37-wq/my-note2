@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メモ</title>
+<meta name="description" content="シンプルで使いやすいデスクトップメモアプリ">
+<meta name="application-name" content="メモ">
+<meta name="apple-mobile-web-app-title" content="メモ">
+<meta name="theme-color" content="#FFD60A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" class="col" aria-label="フォルダ">
+    <header>
+      <h1>メモ</h1>
+      <button data-act="new" title="新規メモ" aria-label="新規メモ">✎</button>
+      <button data-act="newFolder" title="新規フォルダ" aria-label="新規フォルダ">＋</button>
+      <button data-act="sidebar" title="サイドバーを隠す" aria-label="サイドバーを隠す">◧</button>
+    </header>
+    <nav id="fixedNav"></nav>
+    <nav id="folders" class="scroll"></nav>
+    <footer>
+      <button data-act="export">書き出し</button>
+      <button data-act="import">読み込み</button>
+      <button data-act="theme" title="ライト/ダーク切替" aria-label="ライト/ダーク切替">◐</button>
+      <button data-act="dock">Dockに追加</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </footer>
+  </aside>
+  <section class="col" id="middle" aria-label="メモ一覧">
+    <header>
+      <button data-act="sidebar" title="サイドバー切替" aria-label="サイドバー切替">◧</button>
+      <input id="search" type="search" placeholder="検索" aria-label="検索">
+      <button data-act="clear" title="検索をクリア" aria-label="検索をクリア">✕</button>
+    </header>
+    <div id="count"></div>
+    <div id="list" class="scroll" tabindex="0"></div>
+  </section>
+  <main class="col">
+    <header id="toolbar">
+      <button data-act="new" title="新規メモ (Alt+N)">✎ 新規</button>
+      <span id="liveTools">
+        <button data-act="pin" id="pin" title="ピン留め・解除">📌</button>
+        <button data-act="dup" title="複製 (⌘/Ctrl+D)">複製</button>
+        <select id="move" title="フォルダへ移動" aria-label="フォルダへ移動"></select>
+        <button data-act="delete" title="削除">削除</button>
+      </span>
+      <span id="trashTools">
+        <button data-act="restore">復元</button>
+        <button data-act="purge" class="danger">完全に削除</button>
+      </span>
+      <span id="status" role="status"></span>
+    </header>
+    <div id="format" role="toolbar" aria-label="書式">
+      <button data-cmd="bold" title="太字"><b>B</b></button>
+      <button data-cmd="italic" title="斜体"><i>I</i></button>
+      <button data-cmd="underline" title="下線"><u>U</u></button>
+      <button data-cmd="strikeThrough" title="取り消し線"><s>S</s></button>
+      <button data-cmd="heading" title="見出し">見出し</button>
+      <button data-cmd="ul" title="箇条書き">• 箇条</button>
+      <button data-cmd="ol" title="番号付きリスト">1. 番号</button>
+      <button data-cmd="check" title="チェックリスト">☑ チェック</button>
+      <button data-cmd="link" title="リンク (リンクは⌘/Ctrl+クリックで開く)">🔗</button>
+      <button data-cmd="clean" title="選択範囲の書式を除去">書式解除</button>
+    </div>
+    <input id="title" placeholder="タイトル" aria-label="タイトル">
+    <div id="editor" class="scroll" role="textbox" aria-multiline="true" aria-label="本文" data-placeholder="本文を入力"></div>
+    <div id="none" class="empty">メモが選択されていません</div>
+    <footer id="stats"></footer>
+  </main>
+</div>
+<dialog id="dialog">
+  <form method="dialog">
+    <p id="message"></p>
+    <input id="answer" autocomplete="off">
+    <menu id="choices"></menu>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
